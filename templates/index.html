@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Chicago Crime Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-title">
+                <h2>Crime Dashboard</h2>
+                <p>Capstone Project</p>
+            </div>
+
+            <div class="menu">
+                <button onclick="showUseCase('uc2')">Use Case 2</button>
+                <button onclick="showUseCase('uc3')">Use Case 3</button>
+                <button onclick="showUseCase('uc4')">Use Case 4</button>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="top-header">
+                <h1>Chicago Crime Analysis Dashboard</h1>
+                <p>Data Analysis, Statistical Insights and SQL Reporting</p>
+            </header>
+
+
+            <!-- Use Case 2 -->
+            <section id="uc2" class="usecase">
+
+                <h2>Use Case 2 - Exploratory Analysis</h2>
+
+                <p class="description">
+                    Exploratory analysis of crime patterns and categories
+                </p>
+
+                <div class="chart-container">
+                    <h3>Crime Count by Year</h3>
+                    <canvas id="uc2YearChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Top 10 Crime Categories</h3>
+                    <canvas id="uc2CategoryChart"></canvas>
+                </div>
+
+            </section>
+
+
+            <!-- Use Case 3 -->
+            <section id="uc3" class="usecase">
+
+                <h2>Use Case 3 - Statistical Analysis</h2>
+
+                <p class="description">
+                    Statistical analysis of crime timing and community patterns
+                </p>
+
+                <div class="chart-container">
+                    <h3>Crime Frequency by Hour</h3>
+                    <canvas id="uc3HourChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Top 10 Community Areas</h3>
+                    <canvas id="uc3CommunityChart"></canvas>
+                </div>
+
+            </section>
+
+
+            <!-- Use Case 4 -->
+            <section id="uc4" class="usecase">
+
+                <h2>Use Case 4 - SQL Reporting</h2>
+
+                <p class="description">
+                    Crime summaries and analytical results using SQL
+                </p>
+
+                <div class="chart-container">
+                    <h3>Yearly Crime Summary</h3>
+                    <canvas id="uc4YearChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Crime Category Summary</h3>
+                    <canvas id="uc4CategoryChart"></canvas>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- Data received from Flask -->
+    <script id="uc2YearDataJson" type="application/json">{{ uc2_year | tojson }}</script>
+    <script id="uc2CategoryDataJson" type="application/json">{{ uc2_category | tojson }}</script>
+    <script id="uc3HourDataJson" type="application/json">{{ uc3_hour | tojson }}</script>
+    <script id="uc3CommunityDataJson" type="application/json">{{ uc3_community | tojson }}</script>
+    <script id="uc4YearDataJson" type="application/json">{{ uc4_year | tojson }}</script>
+    <script id="uc4CategoryDataJson" type="application/json">{{ uc4_category | tojson }}</script>
+
+    <script>
+        const uc2YearData = JSON.parse(
+            document.getElementById('uc2YearDataJson').textContent
+        );
+        const uc2CategoryData = JSON.parse(
+            document.getElementById('uc2CategoryDataJson').textContent
+        );
+        const uc3HourData = JSON.parse(
+            document.getElementById('uc3HourDataJson').textContent
+        );
+        const uc3CommunityData = JSON.parse(
+            document.getElementById('uc3CommunityDataJson').textContent
+        );
+        const uc4YearData = JSON.parse(
+            document.getElementById('uc4YearDataJson').textContent
+        );
+        const uc4CategoryData = JSON.parse(
+            document.getElementById('uc4CategoryDataJson').textContent
+        );
+    </script>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
